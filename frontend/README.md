@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# 🛒 Multi-Vendor E-Commerce Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack marketplace where multiple vendors sell through one storefront.
 
-Currently, two official plugins are available:
+## Tech Stack
+- React, TypeScript, Vite
+- Node.js, Express, TypeScript
+- PostgreSQL
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
+- **Multi-Vendor Cart Splitting:** Checkout automatically creates separate orders per vendor.
+- **Concurrency Control:** PostgreSQL `FOR UPDATE` row locks prevent two customers from buying the same last item.
+- **Idempotent Checkout:** Prevents duplicate orders from double-clicks or retries.
+- **Inventory Safety:** Database `CHECK (quantity >= 0)` guarantees no negative stock.
+- **Toast Notifications:** Clean UI feedback for all actions.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## How to Run
+1. Create the database and apply the schema:
+   ```powershell
+   psql -U postgres -c "CREATE DATABASE marketplace;"
+   psql -U postgres -d marketplace -f schema.sql
